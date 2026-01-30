@@ -1,0 +1,48 @@
+/* Signup Modal Styles */
+#signup-form input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+#signup-form input {
+  transition: all 0.3s ease;
+}
+
+#signup-form input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(161, 140, 209, 0.5) !important;
+  box-shadow: 0 0 16px rgba(161, 140, 209, 0.2);
+}
+
+#signup-form input:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border-color: rgba(161, 140, 209, 0.3) !important;
+}
+
+#signup-form button[type="submit"]:hover {
+  background: linear-gradient(90deg, #8f5cff 0%, #ff6fd8 100%) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px 0 rgba(161, 140, 209, 0.35) !important;
+}
+
+#signup-form button[type="submit"]:active {
+  transform: translateY(0);
+}
+
+#close-signup-modal:hover {
+  opacity: 1 !important;
+}
+
+/* Smooth modal appearance */
+#signup-modal {
+  animation: fadeInModal 0.3s ease-out;
+}
+
+@keyframes fadeInModal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

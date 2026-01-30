@@ -1,0 +1,708 @@
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Montserrat', Arial, sans-serif;
+  color: #fff;
+  position: relative;
+  overflow-x: auto; /* Allow horizontal scroll */
+  overflow-y: hidden; /* Prevent vertical scroll */
+}
+
+.bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.vertical-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 120px;
+  background: rgba(20, 20, 40, 0.7);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 2;
+  box-shadow: 2px 0 16px 0 rgba(0,0,0,0.12);
+}
+.vertical-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: center;
+}
+.vertical-nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: color 0.2s;
+}
+.vertical-nav a:hover {
+  color: #ff7e5f;
+}
+
+.social-icons {
+  position: fixed;
+  right: 32px;
+  bottom: 32px;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  z-index: 2;
+}
+.social-icons a {
+  color: #fff;
+  opacity: 0.85;
+  transition: color 0.2s, opacity 0.2s;
+}
+.social-icons a:hover {
+  color: #feb47b;
+  opacity: 1;
+}
+
+/* Base container styles */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Prevent scrolling initially */
+}
+
+/* Main player container */
+.main-player {
+    position: relative;
+    min-height: 100vh;
+    margin-left: 120px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    box-sizing: border-box;
+}
+
+/* Song cover container and cards */
+.song-cover-container {
+    width: 760px;
+    height: 440px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    margin: 0 auto;
+}
+
+.tilted-card-figure {
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+}
+
+.tilted-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+    background: #222;
+    will-change: transform;
+    transform: translateZ(0);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Card positioning */
+#prev-tilted-card {
+    position: absolute;
+    left: 0;
+    transform: translateX(-100px) scale(0.85);
+    opacity: 0.7;
+}
+
+#next-tilted-card {
+    position: absolute;
+    right: 0;
+    transform: translateX(100px) scale(0.85);
+    opacity: 0.7;
+}
+
+/* Transitions */
+.fade-in {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+}
+
+.song-cover {
+  width: 320px;
+  height: 320px;
+  border-radius: 32px;
+  box-shadow: 0 8px 32px 0 rgba(255, 126, 95, 0.25), 0 1.5px 8px 0 rgba(0,0,0,0.12);
+  object-fit: cover;
+  background: #fff;
+  border: 4px solid rgba(255,255,255,0.18);
+  transition: transform 0.3s cubic-bezier(.4,2,.6,1), box-shadow 0.3s;
+}
+.song-cover:hover {
+  transform: scale(1.04) rotate(-2deg);
+  box-shadow: 0 12px 48px 0 rgba(255, 126, 95, 0.35), 0 2px 12px 0 rgba(0,0,0,0.18);
+}
+
+.song-info-center {
+  text-align: center;
+  margin-bottom: 24px;
+}
+#song-title {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  margin: 0 0 8px 0;
+  background: linear-gradient(90deg, #ff7e5f, #feb47b, #ff7e5f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+#song-artist {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 0;
+  color: #fff;
+  opacity: 0.85;
+}
+
+.player-controls {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  margin-top: 12px;
+}
+.player-controls button {
+  background: linear-gradient(90deg, #a18cd1 0%, #fbc2eb 100%);
+  border: none;
+  border-radius: 32px;
+  width: 72px;
+  height: 56px;
+  color: #fff;
+  font-size: 2.2rem;
+  font-weight: 900;
+  box-shadow: 0 4px 24px 0 rgba(161, 140, 209, 0.18);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  outline: none;
+  margin: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 3;
+}
+.player-controls button:hover {
+  background: linear-gradient(90deg, #8f5cff 0%, #ff6fd8 100%);
+  transform: scale(1.12);
+  box-shadow: 0 8px 32px 0 rgba(161, 140, 209, 0.28);
+}
+
+/* Heart and Dislike buttons base styles */
+#heart-btn, #dislike-btn {
+  width: 64px !important;
+  height: 56px !important;
+  margin: 0 4px !important;
+}
+
+#heart-btn svg, #dislike-btn svg {
+  width: 28px;
+  height: 28px;
+}
+
+.nav-link-stylish {
+  font-family: 'Exo 2', 'Montserrat', Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 900;
+  font-size: 1.25rem;
+  background: linear-gradient(90deg, #a18cd1 0%, #fbc2eb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+  transition: background 0.3s, color 0.3s;
+}
+.nav-link-stylish:hover {
+  background: linear-gradient(90deg, #8f5cff 0%, #ff6fd8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+@media (max-width: 700px) {
+  .vertical-nav {
+    width: 70px;
+  }
+  .main-player {
+    margin-left: 70px;
+  }
+  .song-cover {
+    width: 180px;
+    height: 180px;
+    border-radius: 18px;
+  }
+  .player-controls button {
+    width: 44px;
+    height: 44px;
+    font-size: 1.3rem;
+  }
+  .social-icons {
+    right: 12px;
+    bottom: 12px;
+    gap: 10px;
+  }
+}
+
+/* --- TiltedCard Styles --- */
+.tilted-card-figure {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.tilted-card-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.1s ease;
+}
+.tilted-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+  background: #222; /* Fallback color */
+  will-change: transform;
+  transform: translateZ(0);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  transition: opacity 0.3s ease;
+}
+.tilted-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  will-change: transform;
+  transform: translateZ(30px);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.tilted-card-caption {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 4px;
+  background-color: #fff;
+  padding: 4px 10px;
+  font-size: 10px;
+  color: #2d2d2d;
+  opacity: 0;
+  z-index: 3;
+  transition: opacity 0.2s;
+}
+.tilted-card-demo-text {
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-shadow: 0 2px 8px #000;
+}
+@media (max-width: 640px) {
+  .tilted-card-caption {
+    display: none;
+  }
+}
+
+.top-left-overlay {
+  display: flex !important;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 18px 18px 0 18px;
+  pointer-events: none;
+}
+.placeholder-cards {
+  display: flex;
+  flex-direction: row;
+  gap: 32px;
+  justify-content: center;
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+@media (max-width: 1100px) {
+  .placeholder-cards {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+}
+
+.behind-card {
+  opacity: 0.7;
+  transform: scale(0.85);
+  transition: all 0.3s ease;
+}
+#prev-tilted-card {
+  transform: translateX(-80px) scale(0.85);
+}
+#next-tilted-card {
+  transform: translateX(80px) scale(0.85);
+}
+
+.fade-in {
+  animation: fadeInCover 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeInCover {
+  from {
+    opacity: 0.2;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+#shuffle-btn:hover, #shuffle-btn:focus {
+  background: linear-gradient(90deg, #8f5cff 0%, #ff6fd8 100%);
+  transform: scale(1.08);
+  box-shadow: 0 8px 32px 0 rgba(161,140,209,0.28);
+}
+#shuffle-btn.active {
+  box-shadow: 0 0 0 6px #a259ff99, 0 4px 24px 0 rgba(162, 89, 255, 0.18);
+  background: linear-gradient(90deg, #8f5cff 0%, #ff6fd8 100%);
+  border: 2.5px solid #8f5cff;
+  animation: shuffle-glow-purple 1.2s infinite alternate;
+}
+@keyframes shuffle-glow-purple {
+  from { box-shadow: 0 0 0 6px #a259ff99, 0 4px 24px 0 rgba(162, 89, 255, 0.18); }
+  to { box-shadow: 0 0 0 12px #8f5cff55, 0 8px 32px 0  rgba(162, 89, 255, 0.18); }
+}
+#repeat-btn:hover, #repeat-btn:focus {
+  background: linear-gradient(90deg, #8f5cff 0%, #ff6fd8 100%);
+  transform: scale(1.08);
+  box-shadow: 0 8px 32px 0 rgba(161,140,209,0.28);
+}
+#repeat-btn.active {
+  box-shadow: 0 0 0 6px #a259ff99, 0 4px 24px 0 rgba(162, 89, 255, 0.18);
+  background: linear-gradient(90deg, #8f5cff 0%, #ff6fd8 100%);
+  border: 2.5px solid #8f5cff;
+  animation: shuffle-glow-purple 1.2s infinite alternate;
+}
+#mute-btn:hover, #mute-btn:focus {
+  background: linear-gradient(90deg, #8f5cff 0%, #ff6fd8 100%);
+  transform: scale(1.08);
+  box-shadow: 0 8px 32px 0 rgba(161,140,209,0.28);
+}
+#mute-btn.active {
+  box-shadow: 0 0 0 6px #a259ff99, 0 4px 24px 0 rgba(162, 89, 255, 0.18);
+  background: linear-gradient(90deg, #8f5cff 0%, #ff6fd8 100%);
+  border: 2.5px solid #8f5cff;
+  animation: shuffle-glow-purple 1.2s infinite alternate;
+}
+
+#progress-container {
+  border: 2.5px solid #8f5cff !important;
+  box-shadow: 0 0 0 4px #a259ff33;
+}
+#progress-bar {
+  border: 1.5px solid #fff;
+}
+
+timer-container {
+  display: flex;
+  justify-content: space-between;
+  width: 220px;
+  margin: 8px auto 0 auto;
+  font-size: 0.8rem;
+  color: #fff;
+  opacity: 0.8;
+}
+
+#current-time,
+#duration {
+  font-family: 'Exo 2', 'Montserrat', Arial, sans-serif;
+  font-size: 0.8rem;
+  color: #fff;
+  opacity: 0.8;
+  letter-spacing: 0.5px;
+  min-width: 40px;
+  text-align: center;
+}
+#signup-modal form input {
+  outline: none;
+  border: none;
+  background: #333;
+  color: #fff;
+  margin-bottom: 0;
+}
+#signup-modal form input:focus {
+  background: #444;
+}
+#signup-modal form button[type="submit"] {
+  margin-top: 8px;
+}
+
+#volume-bar-container {
+  position: fixed;
+  left: 140px; /* move out of nav bar (nav width is 120px) */
+  bottom: 32px;
+  z-index: 30;
+  width: 32px;
+  height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  user-select: none;
+}
+#volume-bar {
+  width: 18px;
+  height: 140px;
+  background: linear-gradient(0deg, #8f5cff 0%, #a259ff 100%);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px 0 rgba(162,89,255,0.18);
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+#volume-bar-fill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(0deg, #ff7e5f 0%, #feb47b 100%);
+  border-radius: 12px;
+  z-index: 2;
+  transition: height 0.18s cubic-bezier(.4,2,.6,1);
+  height: 70%; /* default 70% */
+}
+#volume-bar-knob {
+  display: none; /* hide the knob/ball completely */
+}
+#volume-percent {
+  margin-top: 8px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  text-align: center;
+  pointer-events: none;
+  width: 32px;
+}
+#volume-bar.full {
+  background: linear-gradient(0deg, #ff7e5f 0%, #feb47b 100%);
+  box-shadow: 0 0 16px 2px #ff7e5f99, 0 2px 12px 0 rgba(162,89,255,0.18);
+}
+
+@media (max-width: 700px) {
+  #volume-bar {
+    width: 10px;
+    min-height: 12px;
+    max-height: 60px;
+    right: 12px;
+    bottom: 12px;
+  }
+  #volume-percent {
+    right: 12px;
+    bottom: 80px;
+    font-size: 0.9rem;
+  }
+}
+
+
+/* Main Player Like/Dislike Button Styles */
+#heart-btn.favorite-active,
+#dislike-btn.dislike-active {
+  background: linear-gradient(90deg, #8f5cff 0%, #ff6fd8 100%) !important;
+  box-shadow: 0 0 0 6px rgba(162, 89, 255, 0.6) !important;
+  border: 2px solid #8f5cff;
+  animation: glow-pulse 1.2s infinite alternate;
+}
+
+#heart-btn.favorite-active {
+  animation: heart-glow 1.2s infinite alternate;
+}
+
+#dislike-btn.dislike-active {
+  animation: dislike-glow 1.2s infinite alternate;
+}
+
+@keyframes heart-glow {
+  0% {
+    box-shadow: 0 0 0 6px rgba(248, 87, 166, 0.5), 0 4px 24px 0 rgba(248, 87, 166, 0.25);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgba(248, 87, 166, 0.3), 0 4px 24px 0 rgba(248, 87, 166, 0.35);
+  }
+}
+
+@keyframes dislike-glow {
+  0% {
+    box-shadow: 0 0 0 6px rgba(255, 88, 88, 0.5), 0 4px 24px 0 rgba(255, 88, 88, 0.25);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgba(255, 88, 88, 0.3), 0 4px 24px 0 rgba(255, 88, 88, 0.35);
+  }
+}
+
+/* Sidebar Like/Dislike Button Styles */
+#like-btn-sidebar, #dislike-btn-sidebar {
+  cursor: pointer;
+  z-index: 21 !important; /* Higher than other buttons */
+}
+
+#like-btn-sidebar:hover, #dislike-btn-sidebar:hover {
+  background: linear-gradient(90deg, #8f5cff 0%, #ff6fd8 100%);
+  transform: scale(1.08);
+  box-shadow: 0 8px 32px 0 rgba(161,140,209,0.28);
+}
+
+#like-btn-sidebar.favorite-active {
+  box-shadow: 0 0 0 6px #a259ff99, 0 4px 24px 0 rgba(162, 89, 255, 0.18);
+  background: linear-gradient(90deg, #8f5cff 0%, #ff6fd8 100%);
+  border: 2.5px solid #8f5cff;
+  animation: like-glow 1.2s infinite alternate;
+}
+
+#dislike-btn-sidebar.dislike-active {
+  box-shadow: 0 0 0 6px #a259ff99, 0 4px 24px 0 rgba(162, 89, 255, 0.18);
+  background: linear-gradient(90deg, #8f5cff 0%, #ff6fd8 100%);
+  border: 2.5px solid #8f5cff;
+  animation: dislike-glow 1.2s infinite alternate;
+}
+
+/* Style for active icons */
+#like-path-sidebar[filled="true"] {
+  fill: #f857a6;
+  stroke: #f857a6;
+}
+
+#dislike-path-sidebar[filled="true"] {
+  fill: #ff5858;
+  stroke: #ff5858;
+}
+
+@keyframes like-glow {
+  from { box-shadow: 0 0 0 6px #a259ff99, 0 4px 24px 0 rgba(162, 89, 255, 0.18); }
+  to { box-shadow: 0 0 0 12px #8f5cff55, 0 8px 32px 0 rgba(162, 89, 255, 0.18); }
+}
+
+@keyframes dislike-glow {
+  from { box-shadow: 0 0 0 6px #a259ff99, 0 4px 24px 0 rgba(162, 89, 255, 0.18); }
+  to { box-shadow: 0 0 0 12px #8f5cff55, 0 8px 32px 0 rgba(162, 89, 255, 0.18); }
+}
+
+/* --- TiltedCard Swipe Animations --- */
+@keyframes tiltSwipeOutLeft {
+  0% {
+    opacity: 1;
+    transform: rotateY(0deg) scale(1) translateX(0);
+  }
+  60% {
+    opacity: 0.7;
+    transform: rotateY(-30deg) scale(0.95) translateX(-40px);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(-60deg) scale(0.9) translateX(-180px);
+  }
+}
+@keyframes tiltSwipeInRight {
+  0% {
+    opacity: 0;
+    transform: rotateY(60deg) scale(0.9) translateX(180px);
+  }
+  60% {
+    opacity: 0.7;
+    transform: rotateY(30deg) scale(0.95) translateX(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0deg) scale(1) translateX(0);
+  }
+}
+@keyframes tiltSwipeOutRight {
+  0% {
+    opacity: 1;
+    transform: rotateY(0deg) scale(1) translateX(0);
+  }
+  60% {
+    opacity: 0.7;
+    transform: rotateY(30deg) scale(0.95) translateX(40px);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(60deg) scale(0.9) translateX(180px);
+  }
+}
+@keyframes tiltSwipeInLeft {
+  0% {
+    opacity: 0;
+    transform: rotateY(-60deg) scale(0.9) translateX(-180px);
+  }
+  60% {
+    opacity: 0.7;
+    transform: rotateY(-30deg) scale(0.95) translateX(-40px);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0deg) scale(1) translateX(0);
+  }
+}
+.tilt-swipe-out-left {
+  animation: tiltSwipeOutLeft 0.18s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.tilt-swipe-in-right {
+  animation: tiltSwipeInRight 0.18s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.tilt-swipe-out-right {
+  animation: tiltSwipeOutRight 0.18s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.tilt-swipe-in-left {
+  animation: tiltSwipeInLeft 0.18s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.tilt-swipe-out-left {
+  animation: tiltSwipeOutLeft 0.18s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.tilt-swipe-in-right {
+  animation: tiltSwipeInRight 0.18s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.tilt-swipe-out-right {
+  animation: tiltSwipeOutRight 0.18s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.tilt-swipe-in-left {
+  animation: tiltSwipeInLeft 0.18s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
