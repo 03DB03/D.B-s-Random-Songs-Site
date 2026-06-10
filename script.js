@@ -1030,7 +1030,8 @@ function setShuffleMode(on) {
     if (filtered) {
       window.filteredShuffleOrder = Array.from({length: filteredSongs.length}, (_, i) => i);
       shuffleArray(window.filteredShuffleOrder);
-      window.filteredShuffleIndex = getActiveCurrent();
+      const filteredIdx = filteredSongs.findIndex(s => s.title === songs[currentSong].title);
+      window.filteredShuffleIndex = filteredIdx !== -1 ? filteredIdx : 0;
     } else {
       shuffleOrder = Array.from({length: songs.length}, (_, i) => i);
       shuffleArray(shuffleOrder);
@@ -1130,14 +1131,14 @@ function playNext() {
     return;
   }
 
-  const songs = filtered ? filteredSongs : window.songs;
+  const activeSongs = filtered ? filteredSongs : songs;
   let nextIndex;
 
   if (shuffleMode) {
     shuffleIndex = (shuffleIndex + 1) % shuffleOrder.length;
     nextIndex = shuffleOrder[shuffleIndex];
   } else {
-    nextIndex = (currentSong + 1) % songs.length;
+    nextIndex = (currentSong + 1) % activeSongs.length;
   }
 
   currentSong = nextIndex;
@@ -1155,14 +1156,14 @@ function playPrev() {
     return;
   }
 
-  const songs = filtered ? filteredSongs : window.songs;
+  const activeSongs = filtered ? filteredSongs : songs;
   let prevIndex;
 
   if (shuffleMode) {
     shuffleIndex = (shuffleIndex - 1 + shuffleOrder.length) % shuffleOrder.length;
     prevIndex = shuffleOrder[shuffleIndex];
   } else {
-    prevIndex = (currentSong - 1 + songs.length) % songs.length;
+    prevIndex = (currentSong - 1 + activeSongs.length) % activeSongs.length;
   }
 
   currentSong = prevIndex;
@@ -1171,6 +1172,9 @@ function playPrev() {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
+    // Randomize the order of the whole library on every visit
+    shuffleArray(songs);
+
     // Initialize user authentication
     checkUserSignUp();
     
